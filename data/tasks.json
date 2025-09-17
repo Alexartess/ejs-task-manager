@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ec4c3747-10d3-45dc-bc9d-8eebc790ee29",
+    "title": "do labs",
+    "description": "do labs 1-3",
+    "dueDate": "2025-10-12",
+    "completed": true,
+    "createdAt": "2025-09-17T13:24:53.912Z",
+    "attachment": null
+  },
+  {
+    "id": "10b1d3f6-99b7-430d-b862-b3ff54233acc",
+    "title": "уборка",
+    "description": "убраться в комнате",
+    "dueDate": "2025-09-21",
+    "completed": false,
+    "createdAt": "2025-09-17T13:26:58.956Z",
+    "attachment": null
+  }
+]

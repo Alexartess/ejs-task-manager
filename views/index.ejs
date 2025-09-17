@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+
+<section class="filters">
+    <h2>Фильтры:</h2>
+    <div class="filter-buttons">
+        <a href="/?filter=all" class="btn <%= currentFilter === 'all' ? 'btn-active' : '' %>">Все</a>
+        <a href="/?filter=active" class="btn <%= currentFilter === 'active' ? 'btn-active' : '' %>">Активные</a>
+        <a href="/?filter=completed" class="btn <%= currentFilter === 'completed' ? 'btn-active' : '' %>">Завершенные</a>
+    </div>
+</section>
+
+<section class="tasks">
+    <% if (tasks.length === 0) { %>
+        <p class="no-tasks">Задачи не найдены</p>
+    <% } else { %>
+        <% tasks.forEach(task => { %>
+            <div class="task-card <%= task.completed ? 'completed' : '' %>">
+                <h3><%= task.title %></h3>
+                <% if (task.description) { %>
+                    <p class="description"><%= task.description %></p>
+                <% } %>
+                
+                <div class="task-meta">
+                    <% if (task.dueDate) { %>
+                        <span class="due-date">До: <%= new Date(task.dueDate).toLocaleDateString() %></span>
+                    <% } %>
+                    
+                    <% if (task.attachment) { %>
+                        <a href="<%= task.attachment %>" class="attachment" target="_blank">Вложение</a>
+                    <% } %>
+                    
+                    <span class="status <%= task.completed ? 'completed' : 'active' %>">
+                        <%= task.completed ? 'Завершено' : 'В процессе' %>
+                    </span>
+                </div>
+                
+                <div class="task-actions">
+                    <form action="/task/toggle/<%= task.id %>" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-small">
+                            <%= task.completed ? 'Возобновить' : 'Завершить' %>
+                        </button>
+                    </form>
+                    
+                    <a href="/task/edit/<%= task.id %>" class="btn btn-small btn-secondary">Редактировать</a>
+                    
+                    <form action="/task/delete/<%= task.id %>" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-small btn-danger" 
+                                onclick="return confirm('Удалить задачу?')">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>
